@@ -2,7 +2,7 @@ use std::marker::PhantomData;
 
 use crate::{archetypes::archetype::ArchetypeMatch, queries::query_items::QueryItems};
 
-pub(crate) struct QueryIter<'q, P: QueryItems> {
+pub struct QueryIter<'q, P: QueryItems> {
     matches: &'q [ArchetypeMatch],
     current_archetype: usize,
     current_row: usize,
@@ -10,7 +10,7 @@ pub(crate) struct QueryIter<'q, P: QueryItems> {
 }
 
 impl<'q, P: QueryItems> QueryIter<'q, P> {
-    pub fn new(matches: &'q [ArchetypeMatch]) -> Self {
+    pub(crate) fn new(matches: &'q [ArchetypeMatch]) -> Self {
         Self {
             matches,
             current_archetype: 0,

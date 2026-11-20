@@ -13,7 +13,7 @@ use crate::{
 
 //not specified by rust code because unsafe but; A quuery access data owned infine by world, thus a query must not outlive world.
 // This is an invariant undocumented yet.
-pub(crate) struct Query<'a, P: QueryItems> {
+pub struct Query<'a, P: QueryItems> {
     descriptor: &'a QueryDescriptor,
     _marker: PhantomData<P>,
 }
